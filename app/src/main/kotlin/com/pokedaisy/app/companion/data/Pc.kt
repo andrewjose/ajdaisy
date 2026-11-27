@@ -42,12 +42,12 @@ fun pcCodeMatches(pc: PcFns, read: (addr: Long, len: Int) -> ByteArray): Boolean
     return entry == pc.pcFn && listOf(crc(pc.setupScript), crc(pc.pcFn)) == pc.codeCrcs
 }
 
-/** The retail games' code and RAM: a hack may use the EWRAM the menu's copy goes in. Battle Frontier Start's EWRAM
- * ends at 0x0203D482 (its ELF), below [PcMenuScript.RAM]. */
+/** The retail games' code and RAM: a hack may use the EWRAM the menu's copy goes in. Battle Frontier Start's build
+ * says where its EWRAM ends ([FrontierStartSet.fieldItemsFree]: v1.48's ends at 0x0203D482, below [PcMenuScript.RAM]). */
 private val pcMenuRamFree: Boolean get() =
-    (activeGame == GameKind.FIRERED || activeGame == GameKind.EMERALD) && runningFireRedHack == null &&
-        runningEmeraldHack == null && !emeraldLegacy ||
-        activeNativeConfig === NATIVE_FRONTIER_START
+    activeFrontierStart?.let { activeGame == GameKind.EMERALD && it.fieldItemsFree }
+        ?: ((activeGame == GameKind.FIRERED || activeGame == GameKind.EMERALD) && runningFireRedHack == null &&
+            runningEmeraldHack == null && !emeraldLegacy)
 
 /** The menu's script if it can go in now: empty RAM, or its own copy from the last time. */
 private fun pcMenuScript(pc: PcFns, g: GameCalls): ByteArray? {

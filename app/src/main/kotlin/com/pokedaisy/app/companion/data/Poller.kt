@@ -439,6 +439,18 @@ class TelemetrySampler {
         return RomItemText.findVanillaItems(reader, size)
     }
 
+    /** Battle Frontier Start without a known hash: run it on the addresses its build wrote into the ROM
+     * ([frontierStartFromRom]), its RAM vouched for as a hash-matched hack's (the build's own symbols). */
+    private fun useFrontierStartTable(reader: MemoryReader, size: Long): Boolean {
+        val set = frontierStartFromRom(reader, size) ?: return false
+        Logs.i("Battle Frontier Start from its PKDAISY table (sha1 ${romSha1?.take(12)}, EWRAM to 0x${set.ewramEnd.toString(16)})")
+        kind = GameKind.EMERALD
+        activeFrontierStart = set
+        nativeCfg = set.config
+        ramVerified = true
+        return true
+    }
+
     private fun detect(reader: MemoryReader) {
         when (runCatching { EmulatorCore.current.platform() }.getOrDefault(0)) {
             EmulatorCore.PLATFORM_GB -> return detectGameBoy()
@@ -448,6 +460,7 @@ class TelemetrySampler {
         val size = runCatching { EmulatorCore.current.romSize() }.getOrDefault(0L)
         romSha1 = null
         retailEngine = null
+        activeFrontierStart = null
         fireRedEngine =code.startsWith("BPR") || code.startsWith("BPG")
 
         // LeafGreen / Ruby / Sapphire / the other Emeralds: retail only, read
@@ -649,7 +662,7 @@ class TelemetrySampler {
                 ModernEmerald.V3_6_SHA1 -> { kind = GameKind.EMERALD; nativeCfg = NATIVE_MODERN_EMERALD }
                 // Epsilon Emerald: a gcc pokeemerald on Emerald's ids with an expansion battle engine (EpsilonEmerald).
                 EpsilonEmerald.V1_0_0_SHA1 -> { kind = GameKind.EMERALD; nativeCfg = NATIVE_EPSILON_EMERALD }
-                else -> {
+                else -> if (!useFrontierStartTable(reader, size)) {
                     kind = GameKind.EMERALD
                     unsupportedRom(reader, code, size, hash, "unrecognized Emerald-based ROM hack " +
                         "(BPEE, ${size / (1024 * 1024)} MB, sha1 ${hash?.take(12) ?: "unknown"}…) " +
@@ -660,7 +673,7 @@ class TelemetrySampler {
             }
             // A hash-matched hack's RAM is as vouched for as retail's: a config carrying the battle menus' cursors
             // (Unbound, SoulGold) gets the one-press picks (knownCursorAddrs); an unrecognised hash never does.
-            ramVerified = hash != null && hash in SUPPORTED_HACK_SHA1S
+            ramVerified = hash != null && hash in SUPPORTED_HACK_SHA1S || activeFrontierStart != null
             return
         }
 
@@ -699,10 +712,13 @@ class TelemetrySampler {
             // and code (NATIVE_FRONTIER_START, every address its ELF's).
             if (hash == FRONTIER_START_V1_48_SHA1) {
                 kind = GameKind.EMERALD
+                activeFrontierStart = FRONTIER_START_V1_48
                 nativeCfg = NATIVE_FRONTIER_START
                 ramVerified = true   // its build's own symbols (the release is the tag's build byte for byte)
                 return
             }
+            // Any other build of it: the addresses its own build wrote into the ROM (PKDAISY table).
+            if (useFrontierStartTable(reader, size)) return
             // Emerald Legacy: pokeemerald rebuilt from its own source - its own RAM and code (NATIVE_EMERALD_LEGACY).
             if (hash == EMERALD_LEGACY_V1_1_4_SHA1) {
                 kind = GameKind.EMERALD
