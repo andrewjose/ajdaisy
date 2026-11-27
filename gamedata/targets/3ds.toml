@@ -493,6 +493,12 @@ records = { items = 'FIELD_ITEMS_PORTS_AXPE0', flash = 'FLASH_SAPPHIRE_REV0' }
 
 # The retail-struct hacks whose ROMs aren't to hand: RAM-only (PARTY / BATTLE / foes, checked on the app's captured RAM);
 # the tabs that read the ROM (icons, POKéDEX, GUIDE, CARD, FLY) join once a ROM is there to check them against.
+# Battle Frontier Start v1.48: retail Emerald's structs with its own (gcc) addresses; field items + PC from its ELF; no POKéDEX / GUIDE / CARD / FLY records yet.
+[config.frontier_start]
+name = 'FRONTIER_START'
+parts = ['ram', 'foes', 'battle', 'icons', 'engine', 'boxes', 'field']
+records = { items = 'FIELD_ITEMS_FRONTIER_START' }
+
 [config.emerald_kaizo]
 name = 'EMERALD_KAIZO'
 parts = ['ram', 'foes', 'dex', 'card', 'guide', 'battle', 'icons', 'engine', 'boxes', 'dexsec']

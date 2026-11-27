@@ -695,6 +695,14 @@ class TelemetrySampler {
                 ramVerified = true   // its cursors: walked, and a written cell + A checked headless on each build
                 return
             }
+            // Battle Frontier Start: pokeemerald built with `make modern` - retail's structs and tables, its own RAM
+            // and code (NATIVE_FRONTIER_START, every address its ELF's).
+            if (hash == FRONTIER_START_V1_48_SHA1) {
+                kind = GameKind.EMERALD
+                nativeCfg = NATIVE_FRONTIER_START
+                ramVerified = true   // its build's own symbols (the release is the tag's build byte for byte)
+                return
+            }
             // Emerald Legacy: pokeemerald rebuilt from its own source - its own RAM and code (NATIVE_EMERALD_LEGACY).
             if (hash == EMERALD_LEGACY_V1_1_4_SHA1) {
                 kind = GameKind.EMERALD
@@ -1111,6 +1119,9 @@ class TelemetrySampler {
         const val EMERALD_KAIZO_V2_0_SHA1 = "a7c4e34fafb53f2d5283eb6d43dad285c0dd40a8"
         // Pokémon Emerald Legacy v1.1.4 (BPEE, 16 MB) - its source at tag V1.1.4 built with agbcc is this file byte for byte.
         const val EMERALD_LEGACY_V1_1_4_SHA1 = "cbd71af65ee3dcd53280a6a12014bfb11e8f626a"
+        // Battle Frontier Start v1.48 (BPEE, 16 MB) - andrewjose/pokeemerald-frontier-start at tag v1.48 built with
+        // `make modern` is this file byte for byte (MD5 ba6b8bbd3d658808216a8ee188e6f50d; v1.47's ROM is the same).
+        const val FRONTIER_START_V1_48_SHA1 = "58dff504d44cf8326637c48a55571a97dbdeb042"
         // Pokémon Glazed 9.2.0 (BPEE, 32 MB) - host-side masked hash (GPIO bytes zero).
         const val GLAZED_V9_2_0_SHA1 = "e10105d8544469c6a11ca2cf510289981df3c3b0"
         // Pokémon Emerald Imperium v1.3.1 (BPEE, 32 MB) - host-side masked hash (GPIO bytes zero).
@@ -1418,11 +1429,12 @@ class TelemetrySampler {
             NDS_SUPPORT && code != null && revision != null && (code to revision) in NDS_GAME_SET
 
         /** Every hack detect() has RAM addresses for - the >16 MB ones it
-         * hashes, plus Seaglass, Emerald Kaizo, Emerald Legacy, Orange Islands, Recharged Yellow / Emerald and Ultra Violet (16 MB). [CompanionSupport] checks imports against it. */
+         * hashes, plus Seaglass, Emerald Kaizo, Emerald Legacy, Battle Frontier Start, Orange Islands, Recharged Yellow / Emerald and Ultra Violet (16 MB). [CompanionSupport] checks imports against it. */
         val SUPPORTED_HACK_SHA1S = setOf(
             UNBOUND_V2_1_1_1_SHA1, GAIA_V3_2_SHA1, RADICAL_RED_V4_1_SHA1, ODYSSEY_V4_1_1_SHA1,
             AMETHYST_V1_3_0_SHA1, AMETHYST_V1_4_1_SHA1, CELIA_V1_1_4_SHA1, HEART_AND_SOUL_V2_0_6_SHA1, LAZARUS_V2_0_SHA1,
             ROWE_V2_1_9_1_SHA1, EMERALD_ROGUE_V2_2_1_EX_SHA1, TMT2_V1_5_2_SHA1, EMERALD_SEAGLASS_V3_0_SHA1, EMERALD_KAIZO_V2_0_SHA1, EMERALD_LEGACY_V1_1_4_SHA1,
+            FRONTIER_START_V1_48_SHA1,
             SOULGOLD_V1_1_4_SHA1, SOULGOLD_V1_2_SHA1, SOULGOLD_V1_2B_SHA1, SOULGOLD_V1_2C_SHA1, GLAZED_V9_2_0_SHA1, IMPERIUM_V1_3_1_SHA1,
             SOULGOLD_V1_2_1_SHA1, SOULGOLD_V1_2_1B_SHA1,
             QUETZAL_V9_0_ALPHA_SHA1, QUETZAL_V9_0_ALPHA_ES_SHA1, QUETZAL_V9_1_ALPHA_SHA1, QUETZAL_V9_1_ALPHA_ES_SHA1, UNBOUND_V2_1_1_1_FR_SHA1, UNBOUND_V2_1_1_1_IT_SHA1,

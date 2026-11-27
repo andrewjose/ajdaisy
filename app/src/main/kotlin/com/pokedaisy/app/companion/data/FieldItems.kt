@@ -913,6 +913,8 @@ private fun fieldItemsByKind(kind: GameKind?, gameCode: String, revision: Int): 
     // field (headless, on retail's save: the first flight, or the fourth once the overworld's windows were freed first),
     // where the game's own Fly map flies fine. So no classic FLY there: FLY goes over the map, which never warps.
     GameKind.EMERALD -> if (emeraldLegacy) FIELD_ITEMS_EMERALD_LEGACY.takeIf { gameCode == "BPEE" }
+        // Battle Frontier Start: retail's functions at its own build's addresses (gamedata/gen3/records/frontier_start.toml).
+        else if (activeNativeConfig === NATIVE_FRONTIER_START) FIELD_ITEMS_FRONTIER_START.takeIf { gameCode == "BPEE" }
         else fieldItemsFor(gameCode, revision)?.let {
             if (romGameCode == KAIZO_TEXT) it.copy(classicFly = false, flight = FLIGHT_EMERALD_KAIZO) else it
         }

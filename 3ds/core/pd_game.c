@@ -477,6 +477,8 @@ static const struct known_rom KNOWN_ROMS[] = {
      PD_GUIDE_NONE},
     {"cbd71af65ee3dcd53280a6a12014bfb11e8f626a", &PD_CONFIG_EMERALD_LEGACY, PD_GAME_EMERALD, "Pokémon Emerald Legacy",
      PD_GUIDE_EMERALD_LEGACY},
+    {"58dff504d44cf8326637c48a55571a97dbdeb042", &PD_CONFIG_FRONTIER_START, PD_GAME_EMERALD,
+     "Pokémon Emerald: Battle Frontier Start", PD_GUIDE_NONE},
     {"a7c4e34fafb53f2d5283eb6d43dad285c0dd40a8", &PD_CONFIG_EMERALD_KAIZO, PD_GAME_EMERALD, "Pokémon Emerald Kaizo",
      PD_GUIDE_EMERALD_KAIZO},
     {"e10105d8544469c6a11ca2cf510289981df3c3b0", &PD_CONFIG_GLAZED, PD_GAME_EMERALD, "Pokémon Glazed",

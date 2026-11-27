@@ -1,0 +1,42 @@
+# Battle Frontier Start v1.48 (NATIVE_FRONTIER_START): retail Emerald's field-item, party-item and PC functions at its
+# `make modern` ELF's addresses (arm-none-eabi-nm); each codeCrcs entry is the CRC32 of that function's first 32 bytes
+# in the release (= the tag's build). The MON_DATA ids, item ids (ITEMS_COUNT 377), pockets, VAR_REPEL_STEP_COUNT
+# (0x4021) and gSpecials[63] = ShowPokemonStorageSystemPC are retail's. EWRAM's last symbol (sWindowSize) ends at
+# 0x0203D482: the scratch word (0x0203FFF0) and the PC's script bytes (0x0203FFF4) are free. No FLY / FLIGHT yet.
+
+[record.FIELD_ITEMS_FRONTIER_START]
+schema = 'gen3_field_items'
+# VarGet, VarSet, CheckBagHasItem, RemoveBagItem, ArePlayerFieldControlsLocked.
+varGet = 0x080E5428
+varSet = 0x080E54BC
+checkBagHasItem = 0x08121D4C
+removeBagItem = 0x08122170
+fieldControlsLocked = 0x081BBED0
+repelVar = 0x4021
+items = 0x0876E7B0
+codeCrcs = [0xAEDB0050, 0xC6FC58DD, 0xF5558C30, 0x3D53FB65, 0x439BEA10]
+party = 'PARTY_ITEMS_FRONTIER_START'
+pc = 'PC_FRONTIER_START'
+
+[record.PARTY_ITEMS_FRONTIER_START]
+schema = 'gen3_party_items'
+base = 'PARTY_ITEMS_EMERALD'
+# GetMonData3, SetMonData, ExecuteTableBasedItemEffect, AddBagItem.
+getMonData = 0x0816FD90
+setMonData = 0x081703B0
+itemEffect = 0x081713D0
+addBagItem = 0x08121FB4
+party = 0x02037508
+partyCount = 0x02037505
+codeCrcs = [0xA311CBC8, 0xBE38152B, 0xBEC9FDB5, 0x2352CD5A]
+# ItemUseOutOfBattle_Medicine, _PPRecovery, _PPUp, _Repel.
+useFuncs = [0x08128200, 0x08128254, 0x08128270, 0x081283FC]
+
+[record.PC_FRONTIER_START]
+schema = 'gen3_pc'
+# ScriptContext_SetupScript; gSpecials; ShowPokemonStorageSystemPC | 1 (gSpecials[63] reads it in the ROM).
+setupScript = 0x081BBF6C
+special = 63
+specials = 0x0821188C
+pcFn = 0x0818501D
+codeCrcs = [0x16121208, 0x4490C279]

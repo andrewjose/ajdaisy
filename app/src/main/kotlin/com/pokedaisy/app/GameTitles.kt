@@ -154,6 +154,7 @@ object GameTitles {
         "e10105d8544469c6a11ca2cf510289981df3c3b0" to "Pokémon Glazed",
         "a7c4e34fafb53f2d5283eb6d43dad285c0dd40a8" to "Pokémon Emerald Kaizo",
         "cbd71af65ee3dcd53280a6a12014bfb11e8f626a" to "Pokémon Emerald Legacy",
+        "58dff504d44cf8326637c48a55571a97dbdeb042" to "Pokémon Emerald: Battle Frontier Start",
         "1d20091c4d936f5eb122db8780554dd0829ffb63" to "Pokémon Emerald Imperium",
         "d0658315da1e8827f66f15c3d3a000fe747e163e" to "Pokémon Quetzal",
         "fe346b5b0eb022e3a103f81e7dcefba6f1dc542f" to "Pokémon Quetzal",

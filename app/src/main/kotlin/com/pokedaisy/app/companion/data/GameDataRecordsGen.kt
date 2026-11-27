@@ -2412,6 +2412,50 @@ val FLIGHT_LEAFGREEN_REV1: FlightFns by lazy {
     )
 }
 
+// ---- gamedata/gen3/records/frontier_start.toml ----
+
+val FIELD_ITEMS_FRONTIER_START: FieldItemFns by lazy {
+    FieldItemFns(
+        // VarGet, VarSet, CheckBagHasItem, RemoveBagItem, ArePlayerFieldControlsLocked.
+        varGet = 0x080E5428L,
+        varSet = 0x080E54BCL,
+        checkBagHasItem = 0x08121D4CL,
+        removeBagItem = 0x08122170L,
+        fieldControlsLocked = 0x081BBED0L,
+        repelVar = 0x4021,
+        items = 0x0876E7B0L,
+        codeCrcs = listOf(0xAEDB0050L, 0xC6FC58DDL, 0xF5558C30L, 0x3D53FB65L, 0x439BEA10L),
+        party = PARTY_ITEMS_FRONTIER_START,
+        pc = PC_FRONTIER_START,
+    )
+}
+
+val PARTY_ITEMS_FRONTIER_START: PartyItemFns by lazy {
+    PARTY_ITEMS_EMERALD.copy(
+        // GetMonData3, SetMonData, ExecuteTableBasedItemEffect, AddBagItem.
+        getMonData = 0x0816FD90L,
+        setMonData = 0x081703B0L,
+        itemEffect = 0x081713D0L,
+        addBagItem = 0x08121FB4L,
+        party = 0x02037508L,
+        partyCount = 0x02037505L,
+        codeCrcs = listOf(0xA311CBC8L, 0xBE38152BL, 0xBEC9FDB5L, 0x2352CD5AL),
+        // ItemUseOutOfBattle_Medicine, _PPRecovery, _PPUp, _Repel.
+        useFuncs = setOf(0x08128200L, 0x08128254L, 0x08128270L, 0x081283FCL),
+    )
+}
+
+val PC_FRONTIER_START: PcFns by lazy {
+    PcFns(
+        // ScriptContext_SetupScript; gSpecials; ShowPokemonStorageSystemPC | 1 (gSpecials[63] reads it in the ROM).
+        setupScript = 0x081BBF6CL,
+        special = 63,
+        specials = 0x0821188CL,
+        pcFn = 0x0818501DL,
+        codeCrcs = listOf(0x16121208L, 0x4490C279L),
+    )
+}
+
 // ---- gamedata/gen3/records/ported.toml ----
 
 // FLASH (Flash.kt): retail Ruby rev 1 and rev 2 (the same addresses and code), pret's pokeruby built as ruby_rev1 /

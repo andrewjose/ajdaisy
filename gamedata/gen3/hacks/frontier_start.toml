@@ -1,0 +1,44 @@
+# Gen 3 configs (hacks). The format and the commands: gamedata/README.md.
+
+# Battle Frontier Start v1.48 (andrewjose/pokeemerald-frontier-start, branch frontier-start, tag v1.48; BPEE, 16 MB,
+# sha1 58dff504…, MD5 ba6b8bbd… = the release's, per the repo's docs/3-technical.md). pret's pokeemerald (rebased on
+# 731ad5bfd) built with `make modern` (Ubuntu 24.04's arm-none-eabi-gcc 13.2.1, as its CI does): a build of the tag is
+# the release byte for byte, so every address below is that ELF's `arm-none-eabi-nm`. A new game starts at the Battle
+# Frontier with a six-mon archetype team. Its structs are retail's: SaveBlock1 / SaveBlock2 / Pokemon / BattleStruct
+# untouched (two option bits went into SaveBlock2's padding at +0x15), species / items / moves / map sections are
+# vanilla's - so Emerald's offsets and tables, only the addresses moved (gcc + the hack's added EWRAM).
+# The battle handlers are the ELF's function symbols (even; the reader masks the THUMB bit).
+[config.frontier_start]
+base = 'emerald'
+itemDescs = { preset = 'vanilla', base = 0x0876E7B0 }
+playerParty = 0x02037508
+playerPartyCount = 0x02037505
+battleMons = 0x02001768
+battlerPositions = 0x02001758
+battlersCount = 0x0200174C
+battleTypeFlags = 0x020006CC
+gMain = 0x03003730
+saveBlock1Ptr = 0x03007254
+saveBlock2Ptr = 0x03007258
+# BOXES: gPokemonStoragePtr, right after gSaveBlock2Ptr as in retail.
+pokemonStoragePtr = 0x0300725C
+objectEvents = 0x02006B30
+mapHeader = 0x0200C52C
+bagPockets = 0x0200C598
+monIconTable = 0x087A8234
+monIconPaletteIndices = 0x087A8914
+monIconPaletteTable = 0x087A8ACC
+itemIconTable = 0x0877287C
+battlerControllerFuncs = 0x030044C4
+handleInputChooseAction = 0x080447C0
+handleInputChooseMove = 0x08044DA0
+completeWhenChoseItem = 0x080469C8
+waitForMonSelection = 0x080468F0
+handleInputChooseTarget = 0x08044A5C
+enemyParty = 0x02037760
+battlerPartyIndexes = 0x02001750
+battleStructPtr = 0x02001B88
+monToSwitchIntoOff = 0x5C
+actionCursor = 0x02001B98
+moveCursor = 0x02001B9C
+partyMenu = 0x02037478

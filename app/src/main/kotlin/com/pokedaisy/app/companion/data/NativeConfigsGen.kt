@@ -3438,6 +3438,51 @@ val NATIVE_EPSILON_EMERALD = NativeConfig(
     fieldItems = FIELD_ITEMS_EPSILON_EMERALD,
 )
 
+// ---- gamedata/gen3/hacks/frontier_start.toml ----
+
+// Battle Frontier Start v1.48 (andrewjose/pokeemerald-frontier-start, branch frontier-start, tag v1.48; BPEE, 16 MB,
+// sha1 58dff504…, MD5 ba6b8bbd… = the release's, per the repo's docs/3-technical.md). pret's pokeemerald (rebased on
+// 731ad5bfd) built with `make modern` (Ubuntu 24.04's arm-none-eabi-gcc 13.2.1, as its CI does): a build of the tag is
+// the release byte for byte, so every address below is that ELF's `arm-none-eabi-nm`. A new game starts at the Battle
+// Frontier with a six-mon archetype team. Its structs are retail's: SaveBlock1 / SaveBlock2 / Pokemon / BattleStruct
+// untouched (two option bits went into SaveBlock2's padding at +0x15), species / items / moves / map sections are
+// vanilla's - so Emerald's offsets and tables, only the addresses moved (gcc + the hack's added EWRAM).
+// The battle handlers are the ELF's function symbols (even; the reader masks the THUMB bit).
+val NATIVE_FRONTIER_START = NATIVE_EMERALD.copy(
+    itemDescs = vanillaItems(0x0876E7B0L),
+    playerParty = 0x02037508L,
+    playerPartyCount = 0x02037505L,
+    battleMons = 0x02001768L,
+    battlerPositions = 0x02001758L,
+    battlersCount = 0x0200174CL,
+    battleTypeFlags = 0x020006CCL,
+    gMain = 0x03003730L,
+    saveBlock1Ptr = 0x03007254L,
+    saveBlock2Ptr = 0x03007258L,
+    // BOXES: gPokemonStoragePtr, right after gSaveBlock2Ptr as in retail.
+    pokemonStoragePtr = 0x0300725CL,
+    objectEvents = 0x02006B30L,
+    mapHeader = 0x0200C52CL,
+    bagPockets = 0x0200C598L,
+    monIconTable = 0x087A8234L,
+    monIconPaletteIndices = 0x087A8914L,
+    monIconPaletteTable = 0x087A8ACCL,
+    itemIconTable = 0x0877287CL,
+    battlerControllerFuncs = 0x030044C4L,
+    handleInputChooseAction = 0x080447C0L,
+    handleInputChooseMove = 0x08044DA0L,
+    completeWhenChoseItem = 0x080469C8L,
+    waitForMonSelection = 0x080468F0L,
+    handleInputChooseTarget = 0x08044A5CL,
+    enemyParty = 0x02037760L,
+    battlerPartyIndexes = 0x02001750L,
+    battleStructPtr = 0x02001B88L,
+    monToSwitchIntoOff = 0x5C,
+    actionCursor = 0x02001B98L,
+    moveCursor = 0x02001B9CL,
+    partyMenu = 0x02037478L,
+)
+
 // ---- gamedata/gen3/hacks/gaia.toml ----
 
 // Pokémon Gaia v3.2 - another large (32 MB) BPRE hack, verified 2026-09-20 the
