@@ -53,13 +53,15 @@ jobs:
         with:
           validate-wrappers: false
 
-      - name: Gamedata is generated and current
-        run: python3 scripts/gen_gamedata.py --check
+      - name: Gamedata and the PKDAISY keys are generated and current
+        run: |
+          python3 scripts/gen_gamedata.py --check
+          python3 scripts/gen_descriptor.py --check
 
       - name: Battle Frontier Start unit tests
         run: |
           ./gradlew :app:testDebugUnitTest --stacktrace \
-            --tests '*FrontierStartDecodeTest*' --tests '*GameDataMigrationTest*' \
+            --tests '*FrontierStart*' --tests '*GameDataMigrationTest*' \
             --tests '*NativeConfig*' --tests '*FieldItems*'
 
       - name: Test reports
