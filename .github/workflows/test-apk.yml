@@ -73,10 +73,13 @@ jobs:
           if-no-files-found: ignore
 
       - name: Dev APK, signed with the committed test key
+        # Injected signing (Android Studio's own mechanism) beats wherever AGP keeps its default debug key on the runner.
         run: |
-          mkdir -p ~/.android
-          cp .github/test-signing/debug.keystore ~/.android/debug.keystore
-          ./gradlew :app:assembleDev --stacktrace
+          ./gradlew :app:assembleDev --stacktrace \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/.github/test-signing/debug.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android
 
       - name: Check it (package, ABI, signature)
         id: apk
