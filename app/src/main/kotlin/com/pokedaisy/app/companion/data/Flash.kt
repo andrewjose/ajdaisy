@@ -76,6 +76,8 @@ fun flashFnsFor(kind: GameKind?, gameCode: String, revision: Int, hack: Boolean)
     kind == GameKind.HEART_AND_SOUL -> FLASH_HEART_AND_SOUL.takeIf { gameCode == "BPEE" }
     kind == GameKind.FIRERED && gameCode == "BPRE" -> when (revision) { 0 -> FLASH_FIRERED_REV0; 1 -> FLASH_FIRERED_REV1; else -> null }
     kind == GameKind.FIRERED && gameCode == "BPGE" -> when (revision) { 0 -> FLASH_LEAFGREEN_REV0; 1 -> FLASH_LEAFGREEN_REV1; else -> null }
+    // Battle Frontier Start: retail's code at its own build's addresses (gamedata/gen3/records/frontier_start.toml).
+    kind == GameKind.EMERALD && gameCode == "BPEE" && activeNativeConfig === NATIVE_FRONTIER_START -> FLASH_FRONTIER_START
     kind == GameKind.EMERALD && gameCode == "BPEE" -> if (emeraldLegacy) FLASH_EMERALD_LEGACY else FLASH_EMERALD
     kind == GameKind.EMERALD && gameCode == "AXVE" -> when (revision) { 0 -> FLASH_RUBY_REV0; 1, 2 -> FLASH_RUBY; else -> null }
     kind == GameKind.EMERALD && gameCode == "AXPE" -> when (revision) { 0 -> FLASH_SAPPHIRE_REV0; 1, 2 -> FLASH_SAPPHIRE; else -> null }
