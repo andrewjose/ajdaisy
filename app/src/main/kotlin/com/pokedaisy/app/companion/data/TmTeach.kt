@@ -79,6 +79,7 @@ fun tmFnsFor(kind: GameKind?, gameCode: String, revision: Int, hack: Boolean): T
     kind == GameKind.GLAZED -> TM_EMERALD.takeIf { gameCode == "BPEE" }
     kind == GameKind.FIRERED && gameCode == "BPRE" -> when (revision) { 0 -> TM_FIRERED_REV0; 1 -> TM_FIRERED_REV1; else -> null }
     kind == GameKind.FIRERED && gameCode == "BPGE" -> when (revision) { 0 -> TM_LEAFGREEN_REV0; 1 -> TM_LEAFGREEN_REV1; else -> null }
+    kind == GameKind.EMERALD && gameCode == "BPEE" && activeFrontierStart != null -> activeFrontierStart?.tm
     kind == GameKind.EMERALD && gameCode == "BPEE" -> if (emeraldLegacy) TM_EMERALD_LEGACY else TM_EMERALD
     // Ruby / Sapphire (English): the bag's own way into the party menu, its way back swapped for the field (tmBagReturnWatch).
     kind == GameKind.EMERALD && gameCode == "AXVE" -> when (revision) { 0 -> TM_RUBY_REV0; 1, 2 -> TM_RUBY; else -> null }
