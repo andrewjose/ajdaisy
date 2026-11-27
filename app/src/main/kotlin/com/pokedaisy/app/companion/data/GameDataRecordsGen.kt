@@ -2427,6 +2427,8 @@ val FIELD_ITEMS_FRONTIER_START: FieldItemFns by lazy {
         codeCrcs = listOf(0xAEDB0050L, 0xC6FC58DDL, 0xF5558C30L, 0x3D53FB65L, 0x439BEA10L),
         party = PARTY_ITEMS_FRONTIER_START,
         pc = PC_FRONTIER_START,
+        fly = FLY_FRONTIER_START,
+        flight = FLIGHT_FRONTIER_START,
     )
 }
 
@@ -2453,6 +2455,125 @@ val PC_FRONTIER_START: PcFns by lazy {
         specials = 0x0821188CL,
         pcFn = 0x0818501DL,
         codeCrcs = listOf(0x16121208L, 0x4490C279L),
+    )
+}
+
+val POKEDEX_FRONTIER_START: PokedexTables by lazy {
+    POKEDEX_EMERALD.copy(
+        entries = 0x0879251CL,
+        frontPics = 0x0864465CL,
+        palettes = 0x0863DB48L,
+        speciesInfo = 0x0879D2F8L,
+        speciesToNational = 0x0879AB40L,
+        abilityNames = 0x085FD0FCL,
+        footprints = 0x08795600L,
+        regionalOrder = 0x0879AE78L,
+        evolutions = 0x087A23C4L,
+        tmhmLearnsets = 0x0879B7C0L,
+        tmhmMoves = 0x087821C4L, // sTMHMMoves
+    )
+}
+
+val GUIDE_TABLES_FRONTIER_START: GuideTables by lazy {
+    GUIDE_TABLES_EMERALD.copy(
+        trainers = 0x0864A500L,
+        learnsets = 0x087A6424L,
+        wildHeaders = 0x088B8A0CL,
+        mapGroups = 0x089A80D4L,
+    )
+}
+
+val HEAL_WARP_FRONTIER_START: HealWarp by lazy {
+    HEAL_WARP_EMERALD.copy(
+        toHealLocation = 0x0814E1ECL,
+        toMapWarp = 0x0814E174L,
+        returnToField = 0x080FBA3CL,
+        saveBlock2Ptr = 0x03007258L,
+    )
+}
+
+val FLY_FRONTIER_START: FlyFns by lazy {
+    FLY_EMERALD.copy(
+        flagGet = 0x080E5680L,
+        setUpFieldMoveFly = 0x08159938L,
+        getMapsecType = 0x081AE944L,
+        fadeScreen = 0x0810D564L,
+        lockControls = 0x081BBEB8L,
+        unlockControls = 0x081BBEC4L,
+        partyMenuSlotId = 0x02037481L, // gPartyMenu.slotId
+        destinations = 0x087C96C8L,
+        healWarp = HEAL_WARP_FRONTIER_START,
+        codeCrcs = listOf(0xF7861D9EL, 0x59A7D72CL, 0xE6691796L, 0xE5833773L, 0xDF7A0922L, 0x6081689CL, 0xF8EE4DB9L, 0xEF937F53L, 0x1018F2ACL),
+    )
+}
+
+val FLIGHT_FRONTIER_START: FlightFns by lazy {
+    FLIGHT_EMERALD.copy(
+        objectEvents = 0x02006B30L,
+        playerAvatar = 0x02006D70L,
+        sprites = 0x0203ABF8L,
+        vmap = 0x030045A8L, // gBackupMapLayout
+        connectionFlags = 0x0200C554L, // sMapConnectionFlags
+        saveBlock1Ptr = 0x03007254L,
+        saveBlock2Ptr = 0x03007258L,
+        main = 0x03003730L,
+        cb2Overworld = 0x0814F3E8L,
+        lockByte = 0x03000EE0L, // sLockFieldControls
+        paletteFade = 0x02037060L,
+        lockControls = 0x081BBEB8L,
+        unlockControls = 0x081BBEC4L,
+        createSprite = 0x081CA190L,
+        destroySprite = 0x081CA57CL,
+        startSpriteAnim = 0x081CB7B4L,
+        birdTemplate = 0x086E4748L,
+        behaviorAt = 0x08110CDCL,
+        collisionAt = 0x08110BE0L,
+        elevationAt = 0x08110B70L,
+        objectAt = 0x080E5C2CL,
+        playSe = 0x081C9AC0L,
+        spriteOffset = 0x0203C184L,
+        mapHeader = 0x0200C52CL,
+        drawMetatileAt = 0x080F8864L,
+        mapGroups = 0x089A80D4L,
+        healLocations = 0x0875E510L,
+        drawView = 0x080F85E8L,
+        riderTemplate = 0x080E66B4L,
+        riderGfx = 0x08103CB8L,
+        spriteDummy = 0x081CA8EDL,
+        scratch = 0x0203FFC0L,
+        codeCrcs = listOf(0xDF7A0922L, 0x6081689CL, 0x01285591L, 0xED199C78L, 0xC10D31ABL, 0x5B95387CL, 0x06A88BEAL, 0xBD9C5984L, 0x340A500AL, 0xD23DA52DL, 0xB064262AL, 0x6462101FL, 0xC16DE3FCL, 0x0DB7E95BL),
+    )
+}
+
+val FLASH_FRONTIER_START: FlashFns by lazy {
+    FLASH_EMERALD.copy(
+        flagGet = 0x080E5680L,
+        setUpFieldMoveFlash = 0x081128D8L,
+        menuFieldCallback = 0x030072A8L, // gFieldCallback2
+        postMenuFieldCallback = 0x0203749CL,
+        fieldCallbacks = listOf(0x08112944L, 0x080B09F4L), // FieldCallback_Flash, SetUpPuzzleEffectRegisteel
+        partyMenuSlotId = 0x02037481L,
+        mapHeader = 0x0200C52CL,
+        codeCrcs = listOf(0xF7861D9EL, 0x61BC3565L, 0xD25441C2L, 0x11E26587L),
+    )
+}
+
+val TM_FRONTIER_START: TmFns by lazy {
+    TM_EMERALD.copy(
+        specialVarItemId = 0x0200C5F0L,
+        itemUseCb = 0x030072B0L,
+        itemUseCbTmhm = 0x0815B02CL,
+        showPartyMenuForItemUse = 0x0815A2B8L,
+        partyMenu = 0x02037478L,
+        initPartyMenu = 0x08153A64L,
+        mainCallback2 = 0x03003734L,
+        setMainCallback2 = 0x080005ACL,
+        returnToField = 0x0814F730L,
+        cleanupOverworld = 0x0814F2A8L,
+        fadeScreen = 0x0810D564L,
+        lockControls = 0x081BBEB8L,
+        unlockControls = 0x081BBEC4L,
+        codeCrcs = listOf(0xD6307065L, 0x23FC1E7EL, 0x8241BBBEL, 0xE34F7C36L, 0xE7DA5A3BL, 0x69952765L, 0xE5833773L, 0xDF7A0922L, 0x6081689CL),
     )
 }
 

@@ -3481,6 +3481,10 @@ val NATIVE_FRONTIER_START = NATIVE_EMERALD.copy(
     actionCursor = 0x02001B98L,
     moveCursor = 0x02001B9CL,
     partyMenu = 0x02037478L,
+    pokedex = POKEDEX_FRONTIER_START,
+    guideTables = GUIDE_TABLES_FRONTIER_START,
+    // The card reads only SaveBlock offsets and flags: retail's (SaveBlock1/2 unchanged).
+    trainerCard = TRAINER_CARD_EMERALD,
 )
 
 // ---- gamedata/gen3/hacks/gaia.toml ----

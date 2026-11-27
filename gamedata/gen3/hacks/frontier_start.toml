@@ -42,3 +42,7 @@ monToSwitchIntoOff = 0x5C
 actionCursor = 0x02001B98
 moveCursor = 0x02001B9C
 partyMenu = 0x02037478
+pokedex = 'POKEDEX_FRONTIER_START'
+guideTables = 'GUIDE_TABLES_FRONTIER_START'
+# The card reads only SaveBlock offsets and flags: retail's (SaveBlock1/2 unchanged).
+trainerCard = 'TRAINER_CARD_EMERALD'

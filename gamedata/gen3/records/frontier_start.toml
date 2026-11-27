@@ -2,7 +2,13 @@
 # `make modern` ELF's addresses (arm-none-eabi-nm); each codeCrcs entry is the CRC32 of that function's first 32 bytes
 # in the release (= the tag's build). The MON_DATA ids, item ids (ITEMS_COUNT 377), pockets, VAR_REPEL_STEP_COUNT
 # (0x4021) and gSpecials[63] = ShowPokemonStorageSystemPC are retail's. EWRAM's last symbol (sWindowSize) ends at
-# 0x0203D482: the scratch word (0x0203FFF0) and the PC's script bytes (0x0203FFF4) are free. No FLY / FLIGHT yet.
+# 0x0203D482: the scratch word (0x0203FFF0) and the PC's script bytes (0x0203FFF4) are free, as is FLIGHT's scratch (0x0203FFC0).
+#
+# The POKéDEX / GUIDE / FLY / FLIGHT / FLASH / TM records are retail's ported by symbol (tools: retail = pret's
+# pokeemerald built with agbcc, byte for byte retail; each retail address -> its symbol (+ field offset) -> this ELF's);
+# retail's codeCrcs reproduce in each record's `functions` order, and these are the same functions' CRCs in this ROM.
+# The ROM tables hold retail's data (pointer words aside); sTMHMMoves (static, no symbol in agbcc's ELF) taken by
+# symbol here, its 58 moves checked against retail's. struct PartyMenu.slotId is still +9 (offsetof, compiled).
 
 [record.FIELD_ITEMS_FRONTIER_START]
 schema = 'gen3_field_items'
@@ -17,6 +23,8 @@ items = 0x0876E7B0
 codeCrcs = [0xAEDB0050, 0xC6FC58DD, 0xF5558C30, 0x3D53FB65, 0x439BEA10]
 party = 'PARTY_ITEMS_FRONTIER_START'
 pc = 'PC_FRONTIER_START'
+fly = 'FLY_FRONTIER_START'
+flight = 'FLIGHT_FRONTIER_START'
 
 [record.PARTY_ITEMS_FRONTIER_START]
 schema = 'gen3_party_items'
@@ -40,3 +48,115 @@ special = 63
 specials = 0x0821188C
 pcFn = 0x0818501D
 codeCrcs = [0x16121208, 0x4490C279]
+
+[record.POKEDEX_FRONTIER_START]
+schema = 'gen3_pokedex'
+base = 'POKEDEX_EMERALD'
+entries = 0x0879251C
+frontPics = 0x0864465C
+palettes = 0x0863DB48
+speciesInfo = 0x0879D2F8
+speciesToNational = 0x0879AB40
+abilityNames = 0x085FD0FC
+footprints = 0x08795600
+regionalOrder = 0x0879AE78
+evolutions = 0x087A23C4
+tmhmLearnsets = 0x0879B7C0
+tmhmMoves = 0x087821C4  # sTMHMMoves
+
+[record.GUIDE_TABLES_FRONTIER_START]
+schema = 'gen3_guide'
+base = 'GUIDE_TABLES_EMERALD'
+trainers = 0x0864A500
+learnsets = 0x087A6424
+wildHeaders = 0x088B8A0C
+mapGroups = 0x089A80D4
+
+[record.HEAL_WARP_FRONTIER_START]
+schema = 'gen3_heal_warp'
+base = 'HEAL_WARP_EMERALD'
+toHealLocation = 0x0814E1EC
+toMapWarp = 0x0814E174
+returnToField = 0x080FBA3C
+saveBlock2Ptr = 0x03007258
+
+[record.FLY_FRONTIER_START]
+schema = 'gen3_fly'
+base = 'FLY_EMERALD'
+flagGet = 0x080E5680
+setUpFieldMoveFly = 0x08159938
+getMapsecType = 0x081AE944
+fadeScreen = 0x0810D564
+lockControls = 0x081BBEB8
+unlockControls = 0x081BBEC4
+partyMenuSlotId = 0x02037481  # gPartyMenu.slotId
+destinations = 0x087C96C8
+healWarp = 'HEAL_WARP_FRONTIER_START'
+codeCrcs = [0xF7861D9E, 0x59A7D72C, 0xE6691796, 0xE5833773, 0xDF7A0922, 0x6081689C, 0xF8EE4DB9, 0xEF937F53, 0x1018F2AC]
+
+[record.FLIGHT_FRONTIER_START]
+schema = 'gen3_flight'
+base = 'FLIGHT_EMERALD'
+objectEvents = 0x02006B30
+playerAvatar = 0x02006D70
+sprites = 0x0203ABF8
+vmap = 0x030045A8            # gBackupMapLayout
+connectionFlags = 0x0200C554 # sMapConnectionFlags
+saveBlock1Ptr = 0x03007254
+saveBlock2Ptr = 0x03007258
+main = 0x03003730
+cb2Overworld = 0x0814F3E8
+lockByte = 0x03000EE0        # sLockFieldControls
+paletteFade = 0x02037060
+lockControls = 0x081BBEB8
+unlockControls = 0x081BBEC4
+createSprite = 0x081CA190
+destroySprite = 0x081CA57C
+startSpriteAnim = 0x081CB7B4
+birdTemplate = 0x086E4748
+behaviorAt = 0x08110CDC
+collisionAt = 0x08110BE0
+elevationAt = 0x08110B70
+objectAt = 0x080E5C2C
+playSe = 0x081C9AC0
+spriteOffset = 0x0203C184
+mapHeader = 0x0200C52C
+drawMetatileAt = 0x080F8864
+mapGroups = 0x089A80D4
+healLocations = 0x0875E510
+drawView = 0x080F85E8
+riderTemplate = 0x080E66B4
+riderGfx = 0x08103CB8
+spriteDummy = 0x081CA8ED
+scratch = 0x0203FFC0
+codeCrcs = [0xDF7A0922, 0x6081689C, 0x01285591, 0xED199C78, 0xC10D31AB, 0x5B95387C, 0x06A88BEA, 0xBD9C5984, 0x340A500A, 0xD23DA52D, 0xB064262A, 0x6462101F, 0xC16DE3FC, 0x0DB7E95B]
+
+[record.FLASH_FRONTIER_START]
+schema = 'gen3_flash'
+base = 'FLASH_EMERALD'
+flagGet = 0x080E5680
+setUpFieldMoveFlash = 0x081128D8
+menuFieldCallback = 0x030072A8      # gFieldCallback2
+postMenuFieldCallback = 0x0203749C
+fieldCallbacks = [0x08112944, 0x080B09F4]  # FieldCallback_Flash, SetUpPuzzleEffectRegisteel
+partyMenuSlotId = 0x02037481
+mapHeader = 0x0200C52C
+codeCrcs = [0xF7861D9E, 0x61BC3565, 0xD25441C2, 0x11E26587]
+
+[record.TM_FRONTIER_START]
+schema = 'gen3_tm'
+base = 'TM_EMERALD'
+specialVarItemId = 0x0200C5F0
+itemUseCb = 0x030072B0
+itemUseCbTmhm = 0x0815B02C
+showPartyMenuForItemUse = 0x0815A2B8
+partyMenu = 0x02037478
+initPartyMenu = 0x08153A64
+mainCallback2 = 0x03003734
+setMainCallback2 = 0x080005AC
+returnToField = 0x0814F730
+cleanupOverworld = 0x0814F2A8
+fadeScreen = 0x0810D564
+lockControls = 0x081BBEB8
+unlockControls = 0x081BBEC4
+codeCrcs = [0xD6307065, 0x23FC1E7E, 0x8241BBBE, 0xE34F7C36, 0xE7DA5A3B, 0x69952765, 0xE5833773, 0xDF7A0922, 0x6081689C]
